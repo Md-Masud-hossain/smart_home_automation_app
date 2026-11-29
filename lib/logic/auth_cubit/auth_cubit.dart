@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../../data/repositories/auth_repository.dart';
 import 'auth_state.dart';
 
@@ -54,7 +55,27 @@ class AuthCubit extends Cubit<AuthState> {
       emit(AuthError(e.toString()));
     }
   }
-
+Future<void> signInWithGoogle() async {
+    emit(AuthLoading());
+    try {
+      final user = await _authRepository.signInWithGoogle();
+      if (user != null) {
+        emit(Authenticated(user));
+      } else {
+        emit(AuthError('Google sign-in cancelled.'));
+      }
+    } on GoogleSignInException catch (e) {
+      if (e.code != GoogleSignInExceptionCode.canceled) {
+        emit(AuthError(e.description ?? 'Google sign-in failed'));
+      } else {
+        emit(Unauthenticated());
+      }
+    } on FirebaseAuthException catch (e) {
+      emit(AuthError(e.message ?? 'Google authentication error'));
+    } catch (e) {
+      emit(AuthError(e.toString()));
+    }
+  }
   Future<void> logout() async {
     await _authRepository.logout();
     emit(Unauthenticated());

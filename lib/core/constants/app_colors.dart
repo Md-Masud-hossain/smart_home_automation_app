@@ -9,5 +9,7 @@ class AppColors {
   static const Color accent = Color(0xFF22C55E); // Online Indicator Green
   static const Color textPrimary = Color(0xFFF8FAFC); // White Text
   static const Color textSecondary = Color(0xFF94A3B8); // Muted Grey Text
-  static const Color error = Color(0xFFEF4444); // Offline / Error Red
+  static const Color error = Color(0xFFEF4444);
+
+  static Color? get cardBackground => null; // Offline / Error Red
 }
