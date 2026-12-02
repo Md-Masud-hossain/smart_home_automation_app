@@ -13,7 +13,20 @@
           "package_name": "com.example.smart_home_automation_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "147795932666-im38s695arhqpivolko1aasq9fhv5pkl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.smart_home_automation_app",
+            "certificate_hash": "3b3ad22feeb42782c9d2e42616165f9d4c6e572b"
+          }
+        },
+        {
+          "client_id": "147795932666-n77ivrb5d093g6tb9qgrnk2lor8kpd48.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAnVLQn1bglpJmDo7MmleyED1Pi3-zBE3M"
@@ -21,7 +34,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "147795932666-n77ivrb5d093g6tb9qgrnk2lor8kpd48.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "147795932666-1ss3iqpm8g4qe4aa4k3qv9f6amfr5sle.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartHomeAutomationApp"
+              }
+            }
+          ]
         }
       }
     }

@@ -66,6 +66,8 @@ class DefaultFirebaseOptions {
     projectId: 'smart-home-automation-378e6',
     databaseURL: 'https://smart-home-automation-378e6-default-rtdb.firebaseio.com',
     storageBucket: 'smart-home-automation-378e6.firebasestorage.app',
+    androidClientId: '147795932666-im38s695arhqpivolko1aasq9fhv5pkl.apps.googleusercontent.com',
+    iosClientId: '147795932666-1ss3iqpm8g4qe4aa4k3qv9f6amfr5sle.apps.googleusercontent.com',
     iosBundleId: 'com.example.smartHomeAutomationApp',
   );
   static const FirebaseOptions macos = FirebaseOptions(
@@ -75,6 +77,8 @@ class DefaultFirebaseOptions {
     projectId: 'smart-home-automation-378e6',
     databaseURL: 'https://smart-home-automation-378e6-default-rtdb.firebaseio.com',
     storageBucket: 'smart-home-automation-378e6.firebasestorage.app',
+    androidClientId: '147795932666-im38s695arhqpivolko1aasq9fhv5pkl.apps.googleusercontent.com',
+    iosClientId: '147795932666-1ss3iqpm8g4qe4aa4k3qv9f6amfr5sle.apps.googleusercontent.com',
     iosBundleId: 'com.example.smartHomeAutomationApp',
   );
 
