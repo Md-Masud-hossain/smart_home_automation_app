@@ -1,12 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final DatabaseReference _db = FirebaseDatabase.instance.ref();
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-  bool _isGoogleInitialized = false;
+  static bool _isGoogleInitialized = false;
 
   User? get currentUser => _auth.currentUser;
 
@@ -33,10 +34,7 @@ class AuthRepository {
     return user;
   }
 
-  Future<User?> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<User?> login({required String email, required String password}) async {
     final credential = await _auth.signInWithEmailAndPassword(
       email: email.trim(),
       password: password,
@@ -45,33 +43,49 @@ class AuthRepository {
   }
 
   Future<User?> signInWithGoogle() async {
-    if (!_isGoogleInitialized) {
-      await _googleSignIn.initialize();
-      _isGoogleInitialized = true;
+    User? user;
+
+    if (kIsWeb) {
+      // Chrome / Web-এর জন্য সরাসরি Firebase Popup Sign-In
+      final GoogleAuthProvider googleProvider = GoogleAuthProvider();
+      final UserCredential userCredential = await _auth.signInWithPopup(
+        googleProvider,
+      );
+      user = userCredential.user;
+    } else {
+      // Android / Mobile-এর জন্য Native Google Sign-In
+      if (!_isGoogleInitialized) {
+        await _googleSignIn.initialize(
+          serverClientId:
+              'তোমার_WEB_CLIENT_ID_এখানে_বসাও.apps.googleusercontent.com',
+        );
+        _isGoogleInitialized = true;
+      }
+
+      final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final OAuthCredential credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      final UserCredential userCredential = await _auth.signInWithCredential(
+        credential,
+      );
+      user = userCredential.user;
     }
-
-    final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
-    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
-
-    final OAuthCredential credential = GoogleAuthProvider.credential(
-      idToken: googleAuth.idToken,
-    );
-
-    final UserCredential userCredential =
-        await _auth.signInWithCredential(credential);
-    final user = userCredential.user;
 
     if (user != null) {
       await _db.child('users').child(user.uid).update({
-        'name': user.displayName ?? googleUser.displayName ?? 'Smart Home User',
-        'email': (user.email ?? googleUser.email).toLowerCase(),
+        'name': user.displayName ?? 'Smart Home User',
+        'email': (user.email ?? '').toLowerCase(),
       });
     }
     return user;
   }
 
   Future<void> logout() async {
-    if (_isGoogleInitialized) {
+    if (!kIsWeb && _isGoogleInitialized) {
       await _googleSignIn.signOut();
     }
     await _auth.signOut();

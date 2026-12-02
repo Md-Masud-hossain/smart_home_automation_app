@@ -12,9 +12,7 @@ import 'presentation/screens/home/dashboard_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const SmartHomeApp());
 }
 
@@ -30,17 +28,25 @@ class SmartHomeApp extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => AuthCubit(context.read<AuthRepository>())),
-          BlocProvider(create: (context) => RoomCubit(context.read<RoomRepository>())),
+          BlocProvider(
+            create: (context) => AuthCubit(context.read<AuthRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => RoomCubit(context.read<RoomRepository>()),
+          ),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Smart Home Automation',
           theme: ThemeData.dark(),
-          home: BlocBuilder<AuthCubit, AuthState>(
-            builder: (context, state) {
+          home: BlocConsumer<AuthCubit, AuthState>(
+            listener: (context, state) {
               if (state is Authenticated) {
                 context.read<RoomCubit>().listenToRooms();
+              }
+            },
+            builder: (context, state) {
+              if (state is Authenticated) {
                 return const DashboardScreen();
               }
               return const LoginScreen();
