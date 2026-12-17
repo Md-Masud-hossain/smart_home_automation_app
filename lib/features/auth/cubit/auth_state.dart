@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 abstract class AuthState {}
 
 class AuthInitial extends AuthState {}
@@ -5,9 +7,8 @@ class AuthInitial extends AuthState {}
 class AuthLoading extends AuthState {}
 
 class AuthAuthenticated extends AuthState {
-  final String uid;
-  final String email;
-  AuthAuthenticated({required this.uid, required this.email});
+  final User user;
+  AuthAuthenticated(this.user);
 }
 
 class AuthUnauthenticated extends AuthState {}
