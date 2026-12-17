@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:smart_home_automation_app/features/setting/screens/notifications_screen.dart';
+import 'package:smart_home_automation_app/features/setting/screens/setting_screen.dart';
 import '../../auth/cubit/auth_cubit.dart';
 import '../../auth/screens/login_screen.dart';
 import '../cubit/room_cubit.dart';
@@ -109,9 +111,27 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout_rounded, color: Colors.white),
-            tooltip: 'Logout',
-            onPressed: () => _showLogoutDialog(context),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Color(0xFF38BDF8),
+            ),
+            tooltip: 'Notifications',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_rounded, color: Colors.white),
+            tooltip: 'Settings',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              );
+            },
           ),
         ],
       ),
